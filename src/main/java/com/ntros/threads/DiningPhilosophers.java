@@ -159,12 +159,12 @@ public class DiningPhilosophers {
     }
     for (Integer ahead : waiting) {
       if (ahead == id) {
-        // reached our own position — no conflicting thread found ahead
+        // reached current id position — no conflicting thread found ahead
         return false;
       }
       Fork aheadMin = getMin(ahead);
       Fork aheadMax = getMax(ahead);
-      // conflict: at least one fork is shared with a thread ahead of us
+      // conflict: at least one fork is shared with a thread ahead of current id
       if (min.index == aheadMin.index || min.index == aheadMax.index || max.index == aheadMin.index
           || max.index == aheadMax.index) {
         return true;

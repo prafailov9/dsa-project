@@ -21,7 +21,7 @@ public class FairOrderMutex {
     this.cycles = cycles <= 0 ? 1 : cycles;
   }
 
-  public void enter(int id) {
+  public void enter(int id) throws InterruptedException {
     int cycle = 0;
     synchronized (lock) {
       while (running) {
@@ -34,7 +34,7 @@ public class FairOrderMutex {
         }
         String name = Thread.currentThread().getName();
         System.out.printf("%s running...\n", name);
-
+        Thread.sleep(100);
         System.out.printf("%s done.\n", name);
         ticket++;
         cycle++;
@@ -58,7 +58,13 @@ public class FairOrderMutex {
 
     for (int i = 0; i < threads.length; i++) {
       int id = i;
-      threads[i] = new Thread(() -> fom.enter(id), "t" + (id + 1));
+      threads[i] = new Thread(() -> {
+        try {
+          fom.enter(id);
+        } catch (InterruptedException e) {
+          throw new RuntimeException(e);
+        }
+      }, "t" + (id + 1));
       threads[i].start();
     }
 

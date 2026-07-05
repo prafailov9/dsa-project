@@ -5,7 +5,7 @@ import java.util.List;
 
 public class ProdCons {
 
-  private static final int DEFAULT_CAPACITY = 5;
+  private static final int DEFAULT_CAPACITY = 1;
   private static final int DEFAULT_TOTAL_CYCLES = 1;
 
 
@@ -66,7 +66,7 @@ public class ProdCons {
   }
 
   public static void main(String[] args) {
-    ProdCons prodCons = new ProdCons(0, 10);
+    ProdCons prodCons = new ProdCons(5, 100_00);
 
     Thread p = new Thread(prodCons::produce, "producer");
     Thread c = new Thread(prodCons::consume, "consumer");

@@ -119,15 +119,6 @@ public class RecursionStandardAlgorithms {
     return isPalindrome(s, left + 1, right - 1);
   }
 
-  /**
-   * str = "Emily"
-   * r("") -> ""
-   * r("y") ->
-   * <p>
-   * <p>
-   * str = car
-   *
-   */
   static String reverse(String s) {
     if (s.isEmpty()) {
       return "";
@@ -158,7 +149,6 @@ public class RecursionStandardAlgorithms {
   }
 
   public static int[] mergeSort(int[] arr) {
-    // split
     int n = arr.length;
     if (n <= 1) {
       return arr;
@@ -177,7 +167,32 @@ public class RecursionStandardAlgorithms {
 
   private static int[] merge(int[] left, int[] right) {
     // combine
-    return null;
+    int maxLen = left.length + right.length;
+    int[] merged = new int[maxLen];
+    int i = 0;
+    int j = 0;
+    int k = 0;
+
+    while (i < left.length && j < right.length) {
+      if (left[i] < right[j]) {
+        merged[k++] = left[i++];
+      } else {
+        merged[k++] = right[j++];
+      }
+    }
+
+    if (i == left.length) {
+      while (k < maxLen) {
+        merged[k++] = right[j++];
+      }
+    }
+    if (j == right.length) {
+      while (k < maxLen) {
+        merged[k++] = left[i++];
+      }
+    }
+
+    return merged;
   }
 
 }
